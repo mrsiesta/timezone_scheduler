@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Timezone Schedule Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Timezone Schedule Planner</h1>
+        <p class="tagline">Visualize team working hours across the globe</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btn-export" class="btn ghost">Export JSON</button>
+      <label class="btn ghost file-btn">
+        Import JSON
+        <input type="file" id="btn-import" accept="application/json,.json" hidden />
+      </label>
+      <button type="button" id="btn-add-team" class="btn primary">Add team</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar panel">
+      <div class="panel-head">
+        <h2>Teams</h2>
+        <span id="team-count" class="muted"></span>
+      </div>
+      <ul id="team-list" class="team-list"></ul>
+      <p id="team-empty" class="empty-hint">No teams yet. Add an existing or potential team to get started.</p>
+    </aside>
+
+    <section class="content">
+      <div class="panel map-panel">
+        <div class="panel-head">
+          <h2>World map</h2>
+          <span class="muted">Markers show team locations · filled = currently working</span>
+        </div>
+        <div id="map-wrap" class="map-wrap">
+          <svg id="world-map" viewBox="0 0 1000 500" role="img" aria-label="World map with team markers"></svg>
+          <div id="map-tooltip" class="tooltip" hidden></div>
+        </div>
+      </div>
+
+      <div class="panel timeline-panel">
+        <div class="panel-head timeline-controls">
+          <h2>Working hours overlap</h2>
+          <div class="controls">
+            <label>
+              Date
+              <input type="date" id="ref-date" />
+            </label>
+            <label>
+              Reference timezone
+              <select id="ref-tz"></select>
+            </label>
+          </div>
+        </div>
+        <p id="overlap-summary" class="overlap-summary"></p>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Team editor modal -->
+  <dialog id="team-dialog" class="dialog">
+    <form id="team-form" method="dialog">
+      <header>
+        <h2 id="dialog-title">Add team</h2>
+        <button type="button" class="icon-btn" id="dialog-close" aria-label="Close">&times;</button>
+      </header>
+
+      <div class="form-grid">
+        <label class="full">
+          Team name
+          <input type="text" id="f-name" name="name" required placeholder="e.g. Platform – EMEA" maxlength="80" />
+        </label>
+
+        <fieldset class="full kind-fieldset">
+          <legend>Team type</legend>
+          <label class="radio"><input type="radio" name="kind" value="existing" checked /> Existing</label>
+          <label class="radio"><input type="radio" name="kind" value="potential" /> Potential</label>
+        </fieldset>
+
+        <label class="full location-field">
+          Location
+          <input type="text" id="f-location" name="location" autocomplete="off" placeholder="Start typing a city…" required />
+          <ul id="location-suggestions" class="suggestions" hidden></ul>
+        </label>
+
+        <div id="selected-location" class="selected-location full" hidden></div>
+
+        <details class="full manual-fallback">
+          <summary>Location not listed? Enter manually</summary>
+          <div class="form-grid nested">
+            <label>
+              Latitude
+              <input type="number" id="f-lat" step="any" min="-90" max="90" placeholder="40.7" />
+            </label>
+            <label>
+              Longitude
+              <input type="number" id="f-lon" step="any" min="-180" max="180" placeholder="-74.0" />
+            </label>
+            <label class="full">
+              IANA timezone
+              <input type="text" id="f-tz" list="tz-list" placeholder="America/New_York" />
+              <datalist id="tz-list"></datalist>
+            </label>
+            <label class="full">
+              Display name
+              <input type="text" id="f-city-name" placeholder="Custom location" />
+            </label>
+          </div>
+        </details>
+
+        <label>
+          Work start (local)
+          <input type="time" id="f-start" name="workStart" value="09:00" required />
+        </label>
+        <label>
+          Work end (local)
+          <input type="time" id="f-end" name="workEnd" value="17:00" required />
+        </label>
+
+        <label>
+          Color
+          <input type="color" id="f-color" name="color" value="#4f9cf9" />
+        </label>
+      </div>
+
+      <footer class="dialog-footer">
+        <button type="button" class="btn ghost" id="dialog-cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="dialog-save">Save team</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="data/cities.js"></script>
+  <script src="data/world.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
