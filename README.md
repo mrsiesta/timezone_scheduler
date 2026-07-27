@@ -4,6 +4,8 @@ A zero-dependency static web app for visualizing how team working hours overlap 
 
 No install, no build step, no server, and no third-party packages. Timezone conversion (including DST) uses the browser’s built-in `Intl` API.
 
+![Example](docs/example.png)
+
 ---
 
 ## Running the app
